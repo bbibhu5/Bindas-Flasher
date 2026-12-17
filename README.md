@@ -100,24 +100,6 @@ Bindas Flasher is organized into **6 dedicated tabs** in the bottom floating doc
 - Use the **Tools** tab for one-tap reboots, slot switching, `getvar:all`, and unlock status checks.
 - Use the **Console** tab to type custom Fastboot commands, attach `.img`/OTA files, and **Export** your telemetry log if troubleshooting.
 
----
-
-## Building From Source
-
-This repository builds a **signed release APK** (`Bindas-Flasher.apk`) automatically via GitHub Actions (`.github/workflows/build_apk.yml`) on every tag push (`v*`):
-- **Gradle:** `8.9`
-- **Android Gradle Plugin:** `8.7.2`
-- **JDK:** `17` (Temurin)
-- **Kotlin / Compose:** `2.0.21` / Compose BOM `2024.11.00`
-- **Dependencies:** `commons-compress:1.27.1`, `org.tukaani:xz:1.10` (resolved via Google Maven Central mirror in `settings.gradle.kts`)
-
-### Required GitHub Actions Secrets
-| Secret Name | Description |
-| :--- | :--- |
-| `KEYSTORE_BASE64` | Base64-encoded release `.jks` keystore |
-| `KEYSTORE_PASSWORD` | Keystore password |
-| `KEY_ALIAS` | Key alias inside the keystore |
-| `KEY_PASSWORD` | Key password |
 
 ---
 
