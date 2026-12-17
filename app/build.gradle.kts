@@ -12,8 +12,8 @@ android {
         applicationId = "com.bindas.flasher"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "9.3.0"
+        versionCode = 20
+        versionName = "9.3.1"
     }
 
     signingConfigs {

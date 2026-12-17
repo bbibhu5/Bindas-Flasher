@@ -313,7 +313,7 @@ fun BindasFlasherApp(darkTheme: Boolean) {
     var logs by remember {
         mutableStateOf(
             listOf(
-                "Bindas Flasher v9.3 ready.",
+                "Bindas Flasher v9.3.1 ready.",
                 "Connect target device via USB-C OTG cable."
             )
         )
@@ -683,7 +683,7 @@ fun BindasFlasherApp(darkTheme: Boolean) {
                                                                         .background(if (connectedDevice == null) Color(0xFFFBBF24) else Color(0xFF34D399))
                                                                 )
                                                                 Text(
-                                                                    if (connectedDevice == null) "V9.3 • USB OTG READY" else "CONNECTED • ${usbMode.label}",
+                                                                    if (connectedDevice == null) "V9.3.1 • USB OTG READY" else "CONNECTED • ${usbMode.label}",
                                                                     color = Color.White,
                                                                     fontSize = 11.sp,
                                                                     fontWeight = FontWeight.Bold,

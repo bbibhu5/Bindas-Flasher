@@ -66,7 +66,7 @@ class FastbootUsbClient(
             return@withContext Result.failure(Exception("Invalid DATA handshake: $handshake"))
         }
 
-        val chunk = ByteArray(1024 * 1024)
+        val chunk = ByteArray(16 * 1024)
         var totalSent = 0L
         while (totalSent < byteSize) {
             val toRead = minOf(chunk.size.toLong(), byteSize - totalSent).toInt()
