@@ -952,8 +952,7 @@ fun BindasFlasherApp() {
                                                     onClick = {
                                                         val share = Intent(Intent.ACTION_SEND).apply {
                                                             type = "text/plain"
-                                                            putExtra(Intent.EXTRA_TEXT, logs.joinToString("
-"))
+                                                            putExtra(Intent.EXTRA_TEXT, logs.joinToString("\n"))
                                                         }
                                                         context.startActivity(Intent.createChooser(share, "Export Bindas Flasher Log"))
                                                     }
