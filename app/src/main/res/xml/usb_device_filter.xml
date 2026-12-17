@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fastboot (0xFF, 0x42, 0x03) -->
+    <usb-device class="255" subclass="66" protocol="3" />
+    <!-- ADB / Sideload (0xFF, 0x42, 0x01) -->
+    <usb-device class="255" subclass="66" protocol="1" />
+    <usb-device vendor-id="6353" />
+    <usb-device vendor-id="10816" />
+    <usb-device vendor-id="10007" />
+    <usb-device vendor-id="1256" />
+    <usb-device vendor-id="8888" />
+</resources>
