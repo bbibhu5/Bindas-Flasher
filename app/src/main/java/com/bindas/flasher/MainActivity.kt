@@ -314,7 +314,7 @@ fun BindasFlasherApp(darkTheme: Boolean) {
     var logs by remember {
         mutableStateOf(
             listOf(
-                "Bindas Flasher v9.4 ready.",
+                "Bindas Flasher v9.4.1 ready.",
                 "Connect target device via USB-C OTG cable."
             )
         )
@@ -720,7 +720,7 @@ fun BindasFlasherApp(darkTheme: Boolean) {
                                                                         .background(if (connectedDevice == null) Color(0xFFFBBF24) else Color(0xFF34D399))
                                                                 )
                                                                 Text(
-                                                                    if (connectedDevice == null) "V9.4 • USB OTG READY" else "CONNECTED • ${usbMode.label}",
+                                                                    if (connectedDevice == null) "V9.4.1 • USB OTG READY" else "CONNECTED • ${usbMode.label}",
                                                                     color = Color.White,
                                                                     fontSize = 11.sp,
                                                                     fontWeight = FontWeight.Bold,
@@ -773,7 +773,7 @@ fun BindasFlasherApp(darkTheme: Boolean) {
                                             SectionHeader("Quick File Pickers", Icons.Rounded.FolderOpen)
                                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                                                 Button(
-                                                    onClick = { currentTab = AppTab.ROM_FLASH; zipPicker.launch(arrayOf("*/*")) },
+                                                    onClick = { currentTab = AppTab.TOOLSROM_FLASH; zipPicker.launch(arrayOf("*/*")) },
                                                     shape = CircleShape,
                                                     modifier = Modifier.weight(1f).height(56.dp)
                                                 ) {
@@ -782,7 +782,7 @@ fun BindasFlasherApp(darkTheme: Boolean) {
                                                     Text("ROM .zip", fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1)
                                                 }
                                                 FilledTonalButton(
-                                                    onClick = { currentTab = AppTab.ROM_FLASH; singleImgPicker.launch(arrayOf("*/*")) },
+                                                    onClick = { currentTab = AppTab.TOOLSROM_FLASH; singleImgPicker.launch(arrayOf("*/*")) },
                                                     shape = CircleShape,
                                                     modifier = Modifier.weight(1f).height(56.dp)
                                                 ) {
@@ -793,7 +793,7 @@ fun BindasFlasherApp(darkTheme: Boolean) {
                                             }
                                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                                                 FilledTonalButton(
-                                                    onClick = { currentTab = AppTab.PAYLOAD; payloadPicker.launch(arrayOf("*/*")) },
+                                                    onClick = { currentTab = AppTab.TOOLSPAYLOAD; payloadPicker.launch(arrayOf("*/*")) },
                                                     shape = CircleShape,
                                                     modifier = Modifier.weight(1f).height(56.dp)
                                                 ) {
@@ -802,7 +802,7 @@ fun BindasFlasherApp(darkTheme: Boolean) {
                                                     Text("Payload", fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1)
                                                 }
                                                 FilledTonalButton(
-                                                    onClick = { currentTab = AppTab.SIDELOAD; sideloadPicker.launch(arrayOf("*/*")) },
+                                                    onClick = { currentTab = AppTab.TOOLSSIDELOAD; sideloadPicker.launch(arrayOf("*/*")) },
                                                     shape = CircleShape,
                                                     modifier = Modifier.weight(1f).height(56.dp)
                                                 ) {
@@ -820,24 +820,24 @@ fun BindasFlasherApp(darkTheme: Boolean) {
                                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                             SectionHeader("Workspace", Icons.Rounded.Dashboard)
                                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                                                Button(onClick = { currentTab = AppTab.ROM_FLASH }, shape = CircleShape, modifier = Modifier.weight(1f).height(54.dp)) {
+                                                Button(onClick = { currentTab = AppTab.TOOLSROM_FLASH }, shape = CircleShape, modifier = Modifier.weight(1f).height(54.dp)) {
                                                     Icon(Icons.Rounded.Bolt, contentDescription = null, modifier = Modifier.size(18.dp))
                                                     Spacer(Modifier.width(6.dp))
                                                     Text("ROM Flash", fontWeight = FontWeight.Bold, maxLines = 1)
                                                 }
-                                                FilledTonalButton(onClick = { currentTab = AppTab.PAYLOAD }, shape = CircleShape, modifier = Modifier.weight(1f).height(54.dp)) {
+                                                FilledTonalButton(onClick = { currentTab = AppTab.TOOLSPAYLOAD }, shape = CircleShape, modifier = Modifier.weight(1f).height(54.dp)) {
                                                     Icon(Icons.Rounded.Inventory2, contentDescription = null, modifier = Modifier.size(18.dp))
                                                     Spacer(Modifier.width(6.dp))
                                                     Text("Payload", fontWeight = FontWeight.Bold, maxLines = 1)
                                                 }
                                             }
                                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                                                FilledTonalButton(onClick = { currentTab = AppTab.TOOLS }, shape = CircleShape, modifier = Modifier.weight(1f).height(54.dp)) {
+                                                FilledTonalButton(onClick = { currentTab = AppTab.TOOLSTOOLS }, shape = CircleShape, modifier = Modifier.weight(1f).height(54.dp)) {
                                                     Icon(Icons.Rounded.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
                                                     Spacer(Modifier.width(6.dp))
                                                     Text("Tools", fontWeight = FontWeight.Bold, maxLines = 1)
                                                 }
-                                                FilledTonalButton(onClick = { currentTab = AppTab.CONSOLE }, shape = CircleShape, modifier = Modifier.weight(1f).height(54.dp)) {
+                                                FilledTonalButton(onClick = { currentTab = AppTab.TOOLSCONSOLE }, shape = CircleShape, modifier = Modifier.weight(1f).height(54.dp)) {
                                                     Icon(Icons.Rounded.Terminal, contentDescription = null, modifier = Modifier.size(18.dp))
                                                     Spacer(Modifier.width(6.dp))
                                                     Text("Console", fontWeight = FontWeight.Bold, maxLines = 1)
@@ -1623,212 +1623,6 @@ fun BindasFlasherApp(darkTheme: Boolean) {
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun InlineProgressPreview(visible: Boolean, label: String, progress: Float) {
-    val cs = MaterialTheme.colorScheme
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn() + expandVertically(spring(dampingRatio = 0.85f)),
-        exit = fadeOut() + shrinkVertically()
-    ) {
-        Surface(
-            shape = RoundedCornerShape(18.dp),
-            color = cs.primaryContainer.copy(alpha = 0.72f),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(label, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = cs.onPrimaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(end = 8.dp))
-                    Text("${(progress * 100).toInt()}%", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = cs.onPrimaryContainer)
-                }
-                LinearProgressIndicator(
-                    progress = { progress },
-                    color = cs.primary,
-                    trackColor = cs.surface.copy(alpha = 0.45f),
-                    modifier = Modifier.fillMaxWidth().height(7.dp).clip(CircleShape)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SectionPreviewConsole(
-    darkTheme: Boolean,
-    sectionTitle: String,
-    statusText: String,
-    isBusy: Boolean,
-    progress: Float,
-    recentLogs: List<String>
-) {
-    val cs = MaterialTheme.colorScheme
-    GlassCard(darkTheme = darkTheme) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                SectionHeader("$sectionTitle Preview & Console", Icons.Rounded.MonitorHeart)
-                Text(
-                    "${(progress * 100).toInt()}%",
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = if (isBusy) cs.primary else cs.tertiary
-                )
-            }
-            Text(statusText, fontSize = 15.sp, color = cs.onSurface, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            LinearProgressIndicator(
-                progress = { progress.coerceIn(0f, 1f) },
-                color = cs.primary,
-                trackColor = cs.surfaceVariant.copy(alpha = 0.65f),
-                modifier = Modifier.fillMaxWidth().height(9.dp).clip(CircleShape)
-            )
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = cs.surfaceVariant.copy(alpha = 0.55f),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    recentLogs.takeLast(5).forEach { line ->
-                        Text(
-                            "› $line",
-                            color = cs.onSurface,
-                            fontSize = 14.sp,
-                            fontFamily = FontFamily.Monospace,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-
-@Composable
-private fun GlassCard(darkTheme: Boolean, content: @Composable ColumnScope.() -> Unit) {
-    val shape = RoundedCornerShape(30.dp)
-    val glassBg = if (darkTheme) Color(0xFF0F172A).copy(alpha = 0.62f) else Color.White.copy(alpha = 0.68f)
-    val borderBrush = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (darkTheme) 0.24f else 0.72f),
-            Color.White.copy(alpha = if (darkTheme) 0.05f else 0.22f)
-        )
-    )
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(glassBg)
-            .border(1.dp, borderBrush, shape)
-            .padding(20.dp)
-    ) {
-        Column(content = content)
-    }
-}
-
-@Composable
-private fun LiquidGlassPill(darkTheme: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val glassBg = if (darkTheme) Color(0xFF0F172A).copy(alpha = 0.72f) else Color.White.copy(alpha = 0.76f)
-    val borderColor = Color.White.copy(alpha = if (darkTheme) 0.22f else 0.75f)
-    Box(
-        modifier = modifier
-            .clip(CircleShape)
-            .background(glassBg)
-            .border(1.dp, borderColor, CircleShape)
-    ) {
-        content()
-    }
-}
-
-@Composable
-private fun SlotSelectorRow(selectedSlot: String, onSelect: (String) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        listOf("auto" to "Auto", "a" to "Slot A", "b" to "Slot B", "both" to "A & B").forEach { (key, label) ->
-            FilterChip(
-                selected = selectedSlot == key,
-                onClick = { onSelect(key) },
-                label = { Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) },
-                modifier = Modifier.weight(1f)
-            )
-        }
-    }
-}
-
-@Composable
-private fun SectionHeader(title: String, icon: ImageVector) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
-        Text(
-            title,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
-
-@Composable
-private fun TelemetryPill(label: String, value: String, modifier: Modifier = Modifier) {
-    Surface(shape = RoundedCornerShape(18.dp), color = Color.Black.copy(alpha = 0.24f), modifier = modifier) {
-        Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)) {
-            Text(label, color = Color.White.copy(alpha = 0.80f), fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-            Text(value, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-    }
-}
-
-@Composable
-private fun ToggleTile(
-    title: String,
-    subtitle: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    Surface(shape = RoundedCornerShape(18.dp), color = cs.surfaceVariant.copy(alpha = 0.58f), modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                Text(title, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(subtitle, fontSize = 16.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            Switch(checked = checked, onCheckedChange = onCheckedChange)
-        }
-    }
-}
-
-@Composable
-private fun GridActionButton(text: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
-        color = cs.surfaceVariant.copy(alpha = 0.65f),
-        modifier = modifier.height(54.dp)
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(icon, contentDescription = null, tint = cs.primary, modifier = Modifier.size(20.dp))
-            Text(text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
