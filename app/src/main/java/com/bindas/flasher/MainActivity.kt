@@ -217,7 +217,7 @@ fun BindasFlasherApp() {
     var logs by remember {
         mutableStateOf(
             listOf(
-                "Bindas Flasher v8.5 ready.",
+                "Bindas Flasher v8.5.1 ready.",
                 "Connect target device via USB-C OTG cable."
             )
         )
@@ -263,7 +263,7 @@ fun BindasFlasherApp() {
 
             val action = "com.bindas.flasher.USB_PERMISSION"
             val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
-            val pi = PendingIntent.getBroadcast(context, 0, Intent(action), flags)
+            val pi = PendingIntent.getBroadcast(context, 0, Intent(action).apply { setPackage(context.packageName) }, flags)
             if (!usbManager.hasPermission(device)) {
                 usbManager.requestPermission(device, pi)
             } else if (detected != null && detected.mode == UsbProtocolMode.FASTBOOT) {
@@ -569,7 +569,7 @@ fun BindasFlasherApp() {
                                                                     .background(if (connectedDevice == null) Color(0xFFFBBF24) else Color(0xFF34D399))
                                                             )
                                                             Text(
-                                                                if (connectedDevice == null) "V8.5 • USB OTG READY" else "CONNECTED • ${usbMode.label}",
+                                                                if (connectedDevice == null) "V8.5.1 • USB OTG READY" else "CONNECTED • ${usbMode.label}",
                                                                 color = Color.White,
                                                                 fontSize = 10.sp,
                                                                 fontWeight = FontWeight.Bold,
